@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Kitchen 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and festive but practical: a family's holiday kitchen plan
+   IDEA the printed menu card pinned to the fridge, with a garland of dated ornaments across the top
+   PICTURE a garland band of nine baubles, one per day, coloured by meal type; then the schedule itself with large hanging dates
+   COLOUR white ground, cranberry #a3192f dominant band, pine #1d5a40 support, clementine #ef8a1f accent; night is deep pine
+   TYPE Young Serif display + Figtree text
+   LAYOUT laptop: title row, garland band full width, schedule list then shopping columns; phone: stacked, garland scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d17);--ink:light-dark(#1b1a19,#f1ede6);--soft:light-dark(#5d5853,#b9b2a7);--rule:light-dark(#e6e0d8,#2b3b33);--cran:light-dark(#a3192f,#e0566b);--pine:light-dark(#1d5a40,#7cc3a0);--clem:light-dark(#ef8a1f,#f5a24a);--panel:light-dark(#faf6f1,#15271f);--band:light-dark(#a3192f,#5e0f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
+h3{font-size:21px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
+.top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--cran);color:var(--cran);text-decoration:none;font-weight:600}
+.nav a:hover,.nav a:focus-visible{background:var(--cran);color:#fff;outline:none}
+.garland{background:var(--band);color:#fff;padding-block:22px 26px}
+.beads{display:grid;grid-template-columns:repeat(9,minmax(64px,1fr));gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative}
+.bead{scroll-snap-align:start;text-align:center;text-decoration:none;color:#fff;position:relative;padding-top:18px}
+.bead::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:#f3d9a4}
+.ball{width:clamp(54px,7vw,84px);aspect-ratio:1;margin:0 auto;border-radius:50%;display:grid;place-items:center;font:clamp(22px,3vw,32px)/1 "Young Serif",Georgia,serif;position:relative;box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.22)}
+.ball::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:16px;height:9px;border-radius:3px 3px 0 0;background:#f3d9a4}
+.bead small{display:block;margin-top:8px;font-size:13px;line-height:1.25;opacity:.95}
+.bead:hover .ball,.bead:focus-visible .ball{transform:translateY(-3px);transition:transform .2s}
+.string{position:absolute;left:0;right:0;top:0;height:2px;background:#f3d9a4;opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.days{list-style:none;margin:20px 0 0;padding:0}
+.day{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 28px;padding:22px 0;border-top:1px solid var(--rule)}
+.when{font-family:"Young Serif",Georgia,serif}
+.when b{display:block;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--cran)}
+.when span{display:block;color:var(--soft);font-family:Figtree,sans-serif;font-size:15px;margin-top:4px}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}
+.ppl{font-size:14px;font-weight:600;color:var(--pine);white-space:nowrap}
+.meals{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.meals li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
+.meals .m{font-size:14px;font-weight:700;color:var(--soft);padding-top:1px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.veg{background:color-mix(in srgb,var(--pine) 16%,transparent);color:var(--pine)}
+.buy{background:color-mix(in srgb,var(--clem) 20%,transparent);color:light-dark(#8a4a07,var(--clem))}
+.prep{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--panel);border-left:4px solid var(--clem);font-size:15px}
+.prep b{color:light-dark(#8a4a07,var(--clem))}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+.shop{background:var(--panel);border-top:6px solid var(--pine)}
+.shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
+.shophead p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pine);background:var(--pine);color:light-dark(#fff,#0f1d17);cursor:pointer}
+button.ghost{background:transparent;color:var(--pine)}
+button:focus-visible{outline:3px solid var(--clem);outline-offset:2px}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.cols{columns:3 300px;column-gap:28px}
+.grp{break-inside:avoid;margin:0 0 22px;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:16px 16px 8px}
+.grp h3{margin-bottom:8px;color:var(--pine)}
+.grp .gn{font-size:14px;color:var(--soft);margin:-4px 0 8px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule);cursor:pointer}
+.it:first-of-type{border-top:0}
+.it input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pine);cursor:pointer}
+.it .q{font-weight:700;white-space:nowrap}
+.it .f{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.it.done .t{text-decoration:line-through;color:var(--soft)}
+.open{border:2px dashed var(--cran);border-radius:14px;padding:16px 18px;margin-bottom:22px;background:var(--bg)}
+.open h3{color:var(--cran);margin-bottom:6px}
+.open ul{margin:0;padding-left:20px}
+.open li{margin:4px 0}
+.foot{color:var(--soft);font-size:14px}
+@media(max-width:600px){.day{grid-template-columns:1fr}.when{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.when b{font-size:34px}.when span{margin:0}.meals li{grid-template-columns:1fr;gap:0}.beads{grid-template-columns:repeat(9,72px)}}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.rc{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;border-top:5px solid var(--cran)}
+.rc:hover,.rc:focus-visible{border-color:var(--cran);outline:none}
+.rc h3{margin-bottom:4px}
+.rc span{display:block;font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--cran) 12%,transparent);color:var(--cran);font-size:14px;font-weight:600;text-decoration:none}
+.chips a:hover,.chips a:focus-visible{background:var(--cran);color:#fff;outline:none}
+#rview{display:none}
+body.rv>header,body.rv>section{display:none}
+body.rv #rview{display:block}
+.rhead{background:var(--band);color:#fff}
+.rhead a.back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none;margin-bottom:8px}
+.rhead p{margin:10px 0 0;max-width:66ch;opacity:.95}
+.rmeta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:15px}
+.rmeta b{font-weight:700}
+.rbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.rbody .grp{margin:0 0 18px}
+.side{display:grid;gap:14px}
+.side .prep{margin:0}
+@media(max-width:760px){.rbody{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bead .ball{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Christmas Kitchen 2026</h1>
+    <p>Nine days of meals from December 19 to 27, with headcounts, the make-ahead steps and one combined shopping list.</p>
+  </div>
+  <nav class="nav"><a href="#schedule">Schedule</a><a href="#shopping">Shopping list</a><a href="#recipes">Recipes</a></nav>
+</div></header>
+
+<section class="garland band" aria-label="Days at a glance"><div class="wrap">
+  <div class="beads" id="beads"><div class="string"></div></div>
+  <div class="key">
+    <span style="--c:#f3d9a4">Easy night</span><span style="--c:#3f9a72">Vegetarian</span><span style="--c:#ef8a1f">Big meal</span><span style="--c:#ffffff">Cook at home</span>
+  </div>
+</div></section>
+
+<section class="band" id="schedule"><div class="wrap">
+  <h2>Food schedule</h2>
+  <ol class="days" id="days"></ol>
+</div></section>
+
+<section class="band shop" id="shopping"><div class="wrap">
+  <div class="shophead">
+    <div>
+      <h2>Shopping list</h2>
+      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce and the lentil soup doubled, and the spaghetti and couscous already at 2x. Butter, flour, eggs and other basics are listed once at the end to keep stocked.</p>
+    </div>
+    <div class="tools"><span class="count" id="count"></span><button id="copy">Copy list</button><button class="ghost" id="reset">Clear ticks</button></div>
+  </div>
+  <div class="open">
+    <h3>Still to sort out</h3>
+    <ul>
+      <li>Yule log ingredients are coming from Ally.</li>
+      <li>The couscous screenshot cut off at the Parmesan line, so check the rest of that recipe for anything else.</li>
+      <li>Biscuits for the 26th and the Christmas Day flatbreads are listed as shop-bought. Move them to baking if you're making them.</li>
+    </ul>
+  </div>
+  <div class="cols" id="list"></div>
+  <p class="foot">Ticks are saved in this browser only.</p>
+</div></section>
+
+<section class="band" id="recipes"><div class="wrap">
+  <h2>Recipes</h2>
+  <p class="note">Open a recipe to get its ingredients at the quantity you're cooking, as a checklist for pulling things out.</p>
+  <div class="recs" id="recs"></div>
+</div></section>
+
+<div id="rview"></div>
+
+<script>
+{
+const C={easy:"#f3d9a4",veg:"#3f9a72",big:"#ef8a1f",home:"#ffffff"};
+const R=[
+ {id:"curry-chicken-salad",name:"Curry chicken salad",when:"Dec 19–20",qty:"Big batch, your adjusted amounts",src:"Curry Chicken Salad.PNG",groups:[["Salad",[
+  ["1","whole Costco roasted chicken, meat diced"],["about 1 cup","mayonnaise (my estimate)"],["2 tbsp","Greek yogurt"],["3 tbsp","curry powder"],["about 2 tbsp","lemon juice (1 lemon, my estimate)"],["","fine salt"],["2","medium apples with peel, diced"],["6 ribs","celery, finely diced"],["½","red onion, finely diced"],["½ cup","raisins"],["¾ cup","roasted salted cashews, roughly chopped"]]]],
+  notes:["No cilantro. Lemon juice instead of lime.","The mayo and lemon amounts are scaled from the original recipe, so adjust them to taste."]},
+ {id:"makhani-sauce",name:"Makhani sauce",when:"Make Dec 19, freeze",qty:"Double batch, for Chicken Ruby",src:"Makhani Sauce.HEIC",groups:[["Sauce",[
+  ["70 g","garlic (16–18 cloves)"],["350 ml","vegetable oil"],["40 g","fresh root ginger"],["1.6 kg","chopped tomatoes (2 × 28 oz cans)"],["4","bay leaves"],["12","green cardamom pods"],["4","black cardamom pods"],["4","cinnamon sticks"],["4 tsp","fine sea salt"],["3 tsp","deggi mirch chilli powder"],["60 g","butter"],["2 tsp","garam masala"],["40 g","granulated sugar"],["2 tbsp","runny honey"],["2 tsp","ground cumin"],["2 tsp","dried fenugreek leaves, crushed"],["1 tsp","fresh dill fronds"]]],["Add when reheating",[["160 ml","double (heavy) cream"]]]],
+  notes:["Freeze without the cream. Move it to the fridge on the morning of the 24th to thaw."]},
+ {id:"pearl-couscous",name:"Pearl couscous with creamy feta and chickpeas",when:"Dec 20",qty:"8 servings (2x)",src:"Pearl Couscous with Feta and Chickpeas.PNG",groups:[["Couscous",[
+  ["2 pints","grape tomatoes, halved"],["½ cup","sliced scallions"],["¼ cup","extra-virgin olive oil, plus more for drizzling"],["2 tbsp","balsamic vinegar, plus more for serving"],["4","fat garlic cloves, grated or minced"],["1 tbsp","kosher salt, plus more"],["1 tsp","black pepper, plus more"],["6","oregano, rosemary or sage sprigs"],["4 cups","vegetable stock or water"],["⅔ cup","chopped cilantro, dill or parsley, plus more"],["1 tsp","lemon zest (1 lemon)"],["1½ tsp","ground cumin"],["1 lb","pearl couscous (3 cups)"],["2 cans","chickpeas (15 oz), drained and rinsed"],["2 cups","feta, crumbled (8 oz)"],["⅔ cup","freshly grated Parmesan (3 oz)"]]]],
+  notes:["The screenshot ends at the Parmesan line, so check the recipe for anything after it."]},
+ {id:"lentil-soup",name:"Brown butter lentil tomato soup",when:"Dec 21, Solstice",qty:"Doubled, 8 servings",src:"Lentil Tomato Soup.PNG",veg:1,groups:[["Soup",[
+  ["8 tbsp","unsalted butter"],["2⅔ cups","heavy cream"],["4","medium shallots, finely chopped"],["2 cans","whole tomatoes (28 oz)"],["2 cans","lentils (15 oz), rinsed"],["","salt"]]]],
+  notes:["Vegetarian, for Ryan and Gabriella's meal. Serve with the loaf of bread."]},
+ {id:"lime-bars",name:"Lime bars",when:"Dec 21, Solstice",qty:"No written recipe",groups:[["Pull out",[
+  ["lots","limes"],["","butter"],["","all-purpose flour"],["","eggs"],["","sugar"]]]],
+  notes:["No recipe on file. These are the basics you said it needs."]},
+ {id:"chicken-pot-pie",name:"Chicken pot pie",when:"Dec 23",qty:"Doubled, 2 pies",src:"Chicken Pot Pie 1.PNG and 2.PNG",groups:[["Crust",[
+  ["4","pie crusts (a top and a bottom for each pie)"]]],["Filling",[
+  ["4 tbsp","unsalted butter (56 g)"],["⅔ cup","chopped onion"],["4 tsp","minced garlic"],["2 cups","sliced carrots (about 4)"],["1½ cups","sliced celery (2–4 stalks)"],["½ cup","all-purpose flour (62 g)"],["1 tbsp","dried thyme leaves"],["2 tsp","salt"],["1 tsp","black pepper"],["4 cups","chicken broth"],["1 cup","whole milk"],["4 cups","vegetables (frozen mixed)"],["4–6 cups","cooked shredded or cubed chicken"]]],["Egg wash",[
+  ["1–2","large eggs"],["2 tbsp","milk"]]]],
+  notes:["Doubled to make two pies. Make the filling in one big pot, then split it between the two crusts."]},
+ {id:"harissa-miso-spaghetti",name:"Harissa and miso spaghetti",when:"Dec 24, Christmas Eve",qty:"8 servings (2x)",src:"Harissa and Miso Spaghetti.PNG",groups:[["Pasta",[
+  ["2 tbsp","fine sea salt"],["1½ lb","dry spaghetti"],["¼ cup","white miso paste"],["¼ cup","harissa"],["¼ cup","olive oil"],["6","large eggs"],["5 oz","finely grated Parmesan (about 3 cups)"]]],["Bread crumbs (optional)",[
+  ["¼ cup","olive oil"],["1 cup","panko"],["1 tsp","dried parsley (or 1 tbsp fresh)"],["2 pinches","fine sea salt"]]]]},
+ {id:"chicken-ruby",name:"Chicken Ruby",when:"Marinate Dec 24, cook Dec 25",qty:"Doubled, 8 servings",src:"Chicken Ruby.HEIC",groups:[["Marinade (night of the 24th)",[
+  ["20 g","fresh root ginger, chopped"],["40 g","garlic (10–12 cloves), chopped"],["10 g","fine sea salt"],["2 tsp","deggi mirch chilli powder"],["3 tsp","ground cumin"],["1 tsp","garam masala"],["4 tsp","lime juice"],["4 tsp","vegetable oil"],["150 g","full-fat Greek yogurt"],["1.4 kg","skinless boneless chicken thighs, in 4 cm chunks"]]],["To cook (the 25th)",[
+  ["40 g","unsalted butter, melted"],["2 quantities","makhani sauce, thawed"],["160 ml","double cream, for the sauce"],["100 ml","double cream"]]],["To garnish and serve",[
+  ["","ginger matchsticks"],["","chopped coriander leaves"],["2 tbsp","pomegranate seeds"],["","steamed rice, flatbreads and salad"]]]],
+  notes:["Marinate 6–24 hours. Grill 8–10 minutes until charred, then simmer gently in the sauce with the cream for 10 minutes."]},
+ {id:"yule-log",name:"Yule log",when:"Dec 25, dessert",qty:"Ally's recipe",groups:[],notes:["Waiting on the ingredient list from Ally."]},
+ {id:"sausage-gravy",name:"Biscuits and sausage gravy",when:"Dec 26, made by Mary",qty:"As written",src:"Sausage Gravy.HEIC",groups:[["Gravy",[
+  ["2 lb","Jimmy Dean breakfast sausage"],["about 1 cup","flour, added until it stays white"],["½ gal","whole milk"],["1–2 tbsp","butter"],["lots","black pepper"],["","salt, to taste"]]],["To serve",[["","biscuits"]]]],
+  notes:["The cookbook page leaves out the flour amount, so add it a heaping spoonful at a time."]},
+ {id:"italian-wedding-soup",name:"Italian wedding soup",when:"Dec 27",qty:"1x, 6–8 servings",src:"Italian Wedding Soup 1.PNG and 2.PNG",groups:[["Meatballs",[
+  ["1","large egg"],["½ lb","ground beef"],["½ lb","ground pork"],["½ cup","Italian bread crumbs or panko"],["⅓ cup","grated Parmesan"],["3 tbsp","chopped fresh parsley"],["2","large garlic cloves, minced"],["1 tsp","dried oregano"],["1 tsp","kosher salt"],["½ tsp","black pepper"],["","olive oil, for forming"]]],["Soup",[
+  ["3 tbsp","olive oil"],["1","large yellow onion, chopped"],["3","medium carrots, diced"],["2–3","large celery ribs, diced"],["2","large garlic cloves, minced"],["","kosher salt and black pepper"],["8 cups","chicken broth, plus more"],["½ cup","acini di pepe, ditalini or orzo"],["3 cups","packed baby spinach"],["","grated Parmesan, for serving"]]]]}
+];
+const RN=Object.fromEntries(R.map(r=>[r.id,r]));
+const days=[
+ {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",meals:[["Make","Curry chicken salad (for the 19th or 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day."},
+ {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Gingerbread houses",meals:[["Activity","Gingerbread house building"],["Dinner","Pearl couscous with creamy feta and chickpeas (8 servings)"]]},
+ {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"9–10 people",meals:[["Dinner","Brown butter lentil tomato soup, doubled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. A double batch makes 8 servings, so the bread carries the rest."},
+ {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",meals:[["Dinner","Leftovers or order in"]]},
+ {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]]},
+ {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Easy and tasty is the brief."},
+ {d:25,w:"Fri",k:"big",rec:["chicken-ruby","makhani-sauce","yule-log"],short:"Christmas",title:"Christmas Day",ppl:"8 people",meals:[["Breakfast","Quiches from Costco <span class='tag buy'>shop</span>"],["Lunch","Open, nothing planned yet"],["Dinner","Chicken Ruby, doubled, with makhani sauce"],["Sides","Flatbreads, rice and a salad"],["Dessert","Yule log (Ally's recipe)"]],prep:"Grill the marinated chicken, then simmer it in the reheated sauce with the cream. Garnish with ginger, coriander and pomegranate."},
+ {d:26,w:"Sat",k:"easy",rec:["sausage-gravy"],short:"Easy day",title:"Boxing Day, easy day",meals:[["Breakfast","Biscuits and sausage gravy, made by Mary"],["Dinner","Leftovers or pizza"]]},
+ {d:27,w:"Sun",k:"home",rec:["italian-wedding-soup"],short:"Soup",title:"Wedding soup",ppl:"5–8 people",meals:[["Dinner","Italian wedding soup (6–8 servings)"]]}
+];
+const beads=document.getElementById("beads");
+beads.insertAdjacentHTML("beforeend",days.map(x=>`<a class="bead" href="#d${x.d}"><div class="ball" style="background:${C[x.k]};color:${x.k==="home"||x.k==="easy"?"#7a1222":"#fff"}">${x.d}</div><small>${x.w}<br>${x.short}</small></a>`).join(""));
+document.getElementById("days").innerHTML=days.map(x=>`<li class="day" id="d${x.d}">
+ <div class="when"><b>Dec ${x.d}</b><span>${x.w==="Sat"?"Saturday":x.w==="Sun"?"Sunday":x.w==="Mon"?"Monday":x.w==="Tue"?"Tuesday":x.w==="Wed"?"Wednesday":x.w==="Thu"?"Thursday":"Friday"}</span></div>
+ <div><div class="dh"><h3>${x.title}</h3>${x.ppl?`<span class="ppl">${x.ppl}</span>`:""}</div>
+ <ul class="meals">${x.meals.map(m=>`<li><span class="m">${m[0]}</span><span>${m[1]}</span></li>`).join("")}</ul>
+ ${x.note?`<div class="note">${x.note}</div>`:""}
+ ${x.prep?`<div class="prep"><b>Make ahead:</b> ${x.prep}</div>`:""}
+ ${x.rec?`<div class="chips">${x.rec.map(r=>`<a href="#r-${r}">${RN[r].name}</a>`).join("")}</div>`:""}</div></li>`).join("");
+document.getElementById("recs").innerHTML=R.map(r=>`<a class="rc" href="#r-${r.id}"><h3>${r.name}</h3><span>${r.when} · ${r.qty}</span></a>`).join("");
+const RK="xmas26-rec";let rt={};
+try{rt=JSON.parse(localStorage.getItem(RK)||"{}")}catch(e){}
+const rv=document.getElementById("rview");
+const showR=()=>{const h=location.hash.slice(1);const r=h.startsWith("r-")&&RN[h.slice(2)];
+ document.body.classList.toggle("rv",!!r);
+ if(!r){rv.innerHTML="";return}
+ const day=days.filter(x=>x.rec&&x.rec.includes(r.id));
+ rv.innerHTML=`<header class="band rhead"><div class="wrap"><a class="back" href="#recipes">← All recipes</a><h1>${r.name}</h1>
+  <div class="rmeta"><span><b>When:</b> ${r.when}</span><span><b>Quantity:</b> ${r.qty}</span>${r.src?`<span><b>Photo:</b> ${r.src}</span>`:""}</div></div></header>
+  <section class="band"><div class="wrap rbody"><div>
+  ${r.groups.length?r.groups.map((g,gi)=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((it,i)=>{const k=r.id+"-"+gi+"-"+i;return `<label class="it${rt[k]?" done":""}" for="${k}"><input type="checkbox" data-r="1" id="${k}" ${rt[k]?"checked":""}><span class="t">${it[0]?`<span class="q">${it[0]}</span> `:""}${it[1]}</span></label>`}).join("")}</div>`).join(""):`<div class="open"><h3>No ingredients yet</h3><p>${r.notes[0]}</p></div>`}
+  </div><div class="side">
+  ${r.notes&&r.groups.length?r.notes.map(n=>`<div class="prep">${n}</div>`).join(""):""}
+  <div class="tools"><button class="ghost" id="rreset">Clear ticks</button></div>
+  ${day.length?`<div class="chips">${day.map(x=>`<a href="#d${x.d}">Dec ${x.d} in the schedule</a>`).join("")}</div>`:""}
+  </div></div></section>`;
+ window.scrollTo(0,0)};
+rv.addEventListener("change",e=>{const c=e.target;if(!c.dataset.r)return;rt[c.id]=c.checked;c.closest(".it").classList.toggle("done",c.checked);try{localStorage.setItem(RK,JSON.stringify(rt))}catch(err){}});
+rv.addEventListener("click",e=>{if(e.target.id!=="rreset")return;const h=location.hash.slice(3);for(const k of Object.keys(rt))if(k.startsWith(h+"-"))delete rt[k];try{localStorage.setItem(RK,JSON.stringify(rt))}catch(err){}showR()});
+window.addEventListener("hashchange",showR);showR();
+
+const groups=[
+ ["Produce","",[
+  ["Garlic","4 heads","about 38 cloves: makhani sauce, marinade, couscous, wedding soup, pot pie"],
+  ["Fresh ginger","1 large piece (about 100 g)","makhani sauce, marinade, garnish"],
+  ["Shallots","4 medium","lentil soup"],
+  ["Yellow onions","2","wedding soup, pot pie"],
+  ["Carrots","7 to 8","wedding soup, pot pies"],
+  ["Celery","2 bunches","wedding soup, pot pie, chicken salad (6 ribs)"],
+  ["Grape tomatoes","2 pints","couscous"],
+  ["Scallions","1 bunch","couscous"],
+  ["Baby spinach","1 container (5 oz)","wedding soup"],
+  ["Coriander (cilantro)","2 bunches","couscous, Chicken Ruby garnish"],
+  ["Apples","2 medium","chicken salad"],
+  ["Red onion","1","chicken salad (half)"],
+  ["Flat-leaf parsley","1 bunch","wedding soup meatballs"],
+  ["Fresh dill","1 small pack","makhani sauce"],
+  ["Oregano, rosemary or sage","1 pack (6 sprigs)","couscous"],
+  ["Lemons","2","couscous zest, chicken salad juice"],
+  ["Limes","a big bag (about 2 lb)","lime bars, plus 1 for the marinade"],
+  ["Pomegranate","1","Chicken Ruby garnish"],
+  ["Salad greens and toppings","for 8","Christmas Day salad"]]],
+ ["Meat","",[
+  ["Boneless skinless chicken thighs","3 lb (1.4 kg)","Chicken Ruby, doubled"],
+  ["Costco roasted chickens","2","one whole for the chicken salad, one for the pot pies (4–6 cups)"],
+  ["Ground beef","½ lb","wedding soup meatballs"],
+  ["Ground pork","½ lb","wedding soup meatballs"],
+  ["Breakfast sausage (Jimmy Dean)","2 lb","Mary's sausage gravy, 26th"]]],
+ ["Dairy","",[
+  ["Heavy cream","1 quart","lentil soup (2⅔ cups), makhani sauce and Chicken Ruby"],
+  ["Whole milk","1 gallon","gravy (½ gal), pot pie"],
+  ["Parmesan wedge","12 oz","spaghetti (5 oz), couscous (3 oz), wedding soup and serving"],
+  ["Feta","8 oz","couscous"],
+  ["Full-fat Greek yogurt","1 small tub","marinade (150 g), chicken salad (2 tbsp), plus the general yogurt stock-up"],
+  ["White miso paste","1 tub","spaghetti (¼ cup)"]]],
+ ["Pantry","",[
+  ["Dry spaghetti","1½ lb","harissa miso spaghetti"],
+  ["Harissa","1 jar","spaghetti (¼ cup)"],
+  ["Pearl couscous","1 lb","couscous"],
+  ["Chickpeas","2 cans (15 oz)","couscous"],
+  ["Lentils","2 cans (15 oz)","lentil soup"],
+  ["Whole tomatoes","2 cans (28 oz)","lentil soup"],
+  ["Chopped tomatoes","2 cans (28 oz)","makhani sauce (1.6 kg)"],
+  ["Chicken broth","4 cartons (32 oz)","wedding soup (8+ cups), pot pies (4 cups)"],
+  ["Vegetable stock","1 carton (32 oz)","couscous"],
+  ["Acini di pepe, ditalini or orzo","1 small box","wedding soup"],
+  ["Panko","1 box","wedding soup, spaghetti topping"],
+  ["Balsamic vinegar","if low","couscous"],
+  ["Honey","if low","makhani sauce"],
+  ["Rice","3 cups dry","Christmas Day"],
+  ["Mayonnaise","1 jar","chicken salad (about 1 cup)"],
+  ["Raisins","1 small box","chicken salad (½ cup)"],
+  ["Roasted salted cashews","1 small bag","chicken salad (¾ cup)"],
+  ["Pie crust","2 boxes (4 crusts)","pot pies"],
+  ["Frozen mixed vegetables","2 bags (16 oz)","pot pies (4 cups)"]]],
+ ["Spices","Check the cupboard first. An Indian grocer has the last four.",[
+  ["Ground cumin","about 7 tsp","marinade, makhani sauce, couscous"],
+  ["Curry powder","3 tbsp","chicken salad"],
+  ["Garam masala","3 tsp","marinade, makhani sauce"],
+  ["Bay leaves","4","makhani sauce"],
+  ["Cinnamon sticks","4","makhani sauce"],
+  ["Dried thyme","1 tbsp","pot pies"],
+  ["Dried oregano","1 tsp","wedding soup"],
+  ["Deggi mirch chilli powder","5 tsp","marinade, makhani sauce (Kashmiri chilli works)"],
+  ["Green cardamom pods","12","makhani sauce"],
+  ["Black cardamom pods","4","makhani sauce"],
+  ["Dried fenugreek leaves (kasuri methi)","2 tsp","makhani sauce"]]],
+ ["Buy ready-made","",[
+  ["Quiches from Costco","for 8","Christmas morning"],
+  ["Bread, cheese and yogurt","lots","stock-up for the 19th–20th"],
+  ["Crusty loaf","1 to 2","Solstice soup"],
+  ["Flatbreads or naan","for 8","Christmas Day"],
+  ["Biscuits","for the group","Mary's biscuits and gravy, 26th"],
+  ["Gingerbread house kits","1 per team","20th"],
+  ["Cookies, icing and sprinkles","1 set","cookie decorating, 24th"],
+  ["Yule log ingredients","list from Ally","Christmas Day dessert"]]],
+ ["Keep stocked all week","No exact amounts needed.",[
+  ["Butter","plenty","lentil soup, makhani, gravy, pot pie, lime bars"],
+  ["All-purpose flour","plenty","gravy, pot pie, lime bars"],
+  ["Eggs","2 dozen","spaghetti (6), meatballs, egg wash, lime bars"],
+  ["Sugar","plenty","lime bars, makhani sauce"],
+  ["Kosher and fine sea salt","plenty",""],
+  ["Black pepper","plenty",""],
+  ["Olive oil","1 bottle","spaghetti, couscous, wedding soup"],
+  ["Vegetable oil","about 2 cups","makhani sauce (350 ml), marinade"]]]
+];
+const KEY="xmas26-shop";let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const id=(g,i)=>g.slice(0,4)+"-"+i;
+const list=document.getElementById("list");
+list.innerHTML=groups.map(([g,gn,items])=>`<div class="grp"><h3>${g}</h3>${gn?`<p class="gn">${gn}</p>`:""}${items.map((it,i)=>{const k=id(g,i);return `<label class="it${ticks[k]?" done":""}" for="${k}"><input type="checkbox" id="${k}" ${ticks[k]?"checked":""}><span><span class="t">${it[0]} <span class="q">${it[1]}</span></span>${it[2]?`<span class="f">${it[2]}</span>`:""}</span></label>`}).join("")}</div>`).join("");
+const total=groups.reduce((a,g)=>a+g[2].length,0);
+const count=document.getElementById("count");
+const upd=()=>{const n=Object.values(ticks).filter(Boolean).length;count.textContent=`${n} of ${total} ticked`};
+upd();
+list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;ticks[c.id]=c.checked;c.closest(".it").classList.toggle("done",c.checked);try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(err){}upd()});
+document.getElementById("reset").addEventListener("click",()=>{ticks={};try{localStorage.removeItem(KEY)}catch(err){}list.querySelectorAll("input").forEach(i=>{i.checked=false;i.closest(".it").classList.remove("done")});upd()});
+const copyBtn=document.getElementById("copy");
+copyBtn.addEventListener("click",async()=>{const txt=groups.map(([g,,items])=>g+"\n"+items.map((it,i)=>`${ticks[id(g,i)]?"[x]":"[ ]"} ${it[0]}: ${it[1]}`).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copied"}catch(e){copyBtn.textContent="Copy failed"}setTimeout(()=>copyBtn.textContent="Copy list",1800)});
+}
+</script>
+</body>
+</html>
