@@ -129,7 +129,7 @@ body.rv #rview{display:block}
   <div class="shophead">
     <div>
       <h2>Shopping list</h2>
-      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce and the lentil soup doubled, and the spaghetti and couscous already at 2x. Butter, flour, eggs and other basics are listed once at the end to keep stocked.</p>
+      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, and the spaghetti and couscous already at 2x. Butter, flour, eggs and other basics are listed once at the end to keep stocked.</p>
     </div>
     <div class="tools"><span class="count" id="count"></span><button id="copy">Copy list</button><button class="ghost" id="reset">Clear ticks</button></div>
   </div>
@@ -166,8 +166,8 @@ const R=[
  {id:"pearl-couscous",name:"Pearl couscous with creamy feta and chickpeas",when:"Dec 20",qty:"8 servings (2x)",src:"Pearl Couscous with Feta and Chickpeas.PNG",groups:[["Couscous",[
   ["2 pints","grape tomatoes, halved"],["½ cup","sliced scallions"],["¼ cup","extra-virgin olive oil, plus more for drizzling"],["2 tbsp","balsamic vinegar, plus more for serving"],["4","fat garlic cloves, grated or minced"],["1 tbsp","kosher salt, plus more"],["1 tsp","black pepper, plus more"],["6","oregano, rosemary or sage sprigs"],["4 cups","vegetable stock or water"],["⅔ cup","chopped cilantro, dill or parsley, plus more"],["1 tsp","lemon zest (1 lemon)"],["1½ tsp","ground cumin"],["1 lb","pearl couscous (3 cups)"],["2 cans","chickpeas (15 oz), drained and rinsed"],["2 cups","feta, crumbled (8 oz)"],["⅔ cup","freshly grated Parmesan (3 oz)"]]]],
   notes:["The screenshot ends at the Parmesan line, so check the recipe for anything after it."]},
- {id:"lentil-soup",name:"Brown butter lentil tomato soup",when:"Dec 21, Solstice",qty:"Doubled, 8 servings",src:"Lentil Tomato Soup.PNG",veg:1,groups:[["Soup",[
-  ["8 tbsp","unsalted butter"],["2⅔ cups","heavy cream"],["4","medium shallots, finely chopped"],["2 cans","whole tomatoes (28 oz)"],["2 cans","lentils (15 oz), rinsed"],["","salt"]]]],
+ {id:"lentil-soup",name:"Brown butter lentil tomato soup",when:"Dec 21, Solstice",qty:"Tripled, 12 servings",src:"Lentil Tomato Soup.PNG",veg:1,groups:[["Soup",[
+  ["12 tbsp","unsalted butter"],["4 cups","heavy cream"],["6","medium shallots, finely chopped"],["3 cans","whole tomatoes (28 oz)"],["3 cans","lentils (15 oz), rinsed"],["","salt"]]]],
   notes:["Vegetarian, for Ryan and Gabriella's meal. Serve with the loaf of bread."]},
  {id:"lime-bars",name:"Lime bars",when:"Dec 21, Solstice",qty:"No written recipe",groups:[["Pull out",[
   ["lots","limes"],["","butter"],["","all-purpose flour"],["","eggs"],["","sugar"]]]],
@@ -197,7 +197,7 @@ const RN=Object.fromEntries(R.map(r=>[r.id,r]));
 const days=[
  {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"7 people",meals:[["Make","Curry chicken salad (for the 19th or 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan and Gabriella have been here since the 17th."},
  {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Gingerbread houses",ppl:"7 people",meals:[["Activity","Gingerbread house building"],["Dinner","Pearl couscous with creamy feta and chickpeas (8 servings)"]]},
- {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, doubled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and Shawn and Abby join for the day. A double batch makes 8 servings, so the bread carries the rest."},
+ {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and Shawn and Abby join for the day. A triple batch makes 12 servings, enough for everyone with a little extra."},
  {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
  {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
  {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
@@ -240,7 +240,7 @@ const groups=[
  ["Produce","",[
   ["Garlic","4 heads","about 38 cloves: makhani sauce, marinade, couscous, wedding soup, pot pie"],
   ["Fresh ginger","1 large piece (about 100 g)","makhani sauce, marinade, garnish"],
-  ["Shallots","4 medium","lentil soup"],
+  ["Shallots","6 medium","lentil soup"],
   ["Yellow onions","2","wedding soup, pot pie"],
   ["Carrots","7 to 8","wedding soup, pot pies"],
   ["Celery","2 bunches","wedding soup, pot pie, chicken salad (6 ribs)"],
@@ -264,7 +264,7 @@ const groups=[
   ["Ground pork","½ lb","wedding soup meatballs"],
   ["Breakfast sausage (Jimmy Dean)","2 lb","sausage gravy, 26th"]]],
  ["Dairy","",[
-  ["Heavy cream","1 quart","lentil soup (2⅔ cups), makhani sauce and Chicken Ruby"],
+  ["Heavy cream","1½ quarts (6 cups)","lentil soup (4 cups), makhani sauce and Chicken Ruby"],
   ["Whole milk","1 gallon","gravy (½ gal), pot pie"],
   ["Parmesan wedge","12 oz","spaghetti (5 oz), couscous (3 oz), wedding soup and serving"],
   ["Feta","8 oz","couscous"],
@@ -275,8 +275,8 @@ const groups=[
   ["Harissa","1 jar","spaghetti (¼ cup)"],
   ["Pearl couscous","1 lb","couscous"],
   ["Chickpeas","2 cans (15 oz)","couscous"],
-  ["Lentils","2 cans (15 oz)","lentil soup"],
-  ["Whole tomatoes","2 cans (28 oz)","lentil soup"],
+  ["Lentils","3 cans (15 oz)","lentil soup"],
+  ["Whole tomatoes","3 cans (28 oz)","lentil soup"],
   ["Chopped tomatoes","2 cans (28 oz)","makhani sauce (1.6 kg)"],
   ["Chicken broth","4 cartons (32 oz)","wedding soup (8+ cups), pot pies (4 cups)"],
   ["Vegetable stock","1 carton (32 oz)","couscous"],
