@@ -65,6 +65,8 @@ button.ghost{background:transparent;color:var(--pine)}
 button:focus-visible{outline:3px solid var(--clem);outline-offset:2px}
 .count{font-size:14px;color:var(--soft);white-space:nowrap}
 .cols{columns:3 300px;column-gap:28px}
+.store{margin-bottom:10px}
+.storeh{font-size:22px;color:var(--pine);margin:8px 0 2px}
 .grp{break-inside:avoid;margin:0 0 22px;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:16px 16px 8px}
 .grp h3{margin-bottom:8px;color:var(--pine)}
 .grp .gn{font-size:14px;color:var(--soft);margin:-4px 0 8px}
@@ -129,7 +131,7 @@ body.rv #rview{display:block}
   <div class="shophead">
     <div>
       <h2>Shopping list</h2>
-      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, and the spaghetti and couscous already at 2x. Butter, flour, eggs and other basics are listed once at the end to keep stocked.</p>
+      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, and the spaghetti and couscous already at 2x. It is split by store: the Costco run first, then the regular grocery store for everything else.</p>
     </div>
     <div class="tools"><span class="count" id="count"></span><button id="copy">Copy list</button><button class="ghost" id="reset">Clear ticks</button></div>
   </div>
@@ -141,7 +143,7 @@ body.rv #rview{display:block}
       <li>Biscuits for the 26th and the Christmas Day flatbreads are listed as shop-bought. Move them to baking if you're making them.</li>
     </ul>
   </div>
-  <div class="cols" id="list"></div>
+  <div id="list"></div>
   <p class="foot">Ticks are saved in this browser only.</p>
 </div></section>
 
@@ -237,6 +239,24 @@ rv.addEventListener("click",e=>{if(e.target.id!=="rreset")return;const h=locatio
 window.addEventListener("hashchange",showR);showR();
 
 const groups=[
+ ["Costco: ready-made","",[
+  ["Quiches","for 8","Christmas morning"],
+  ["Roasted chickens","2","one whole for the chicken salad, one for the pot pies (4–6 cups)"],
+  ["Bread, cheese and yogurt","lots","stock-up for the 19th–20th"],
+  ["Naan or flatbreads","for 8","Christmas Day"]],"costco"],
+ ["Costco: meat","",[
+  ["Boneless skinless chicken thighs","1 pack (about 6 lb)","Chicken Ruby, doubled, needs 3 lb (1.4 kg). Freeze or use the extra"],
+  ["Breakfast sausage (Jimmy Dean 2-pack)","2 lb","sausage gravy, 26th"]],"costco"],
+ ["Costco: dairy and eggs","",[
+  ["Butter","1 multi-pack","lentil soup, makhani, gravy, pot pie, lime bars"],
+  ["Eggs","2+ dozen","spaghetti (6), meatballs, egg wash, lime bars"],
+  ["Heavy cream","6 cups (1½ quarts)","lentil soup (4 cups), makhani sauce and Chicken Ruby"],
+  ["Whole milk","1 gallon","gravy (½ gal), pot pie"],
+  ["Parmesan wedge","1 (12 oz needed)","spaghetti (5 oz), couscous (3 oz), wedding soup and serving"]],"costco"],
+ ["Costco: produce and pantry","",[
+  ["Limes","3 lb bag","lime bars, plus 1 for the marinade"],
+  ["Grape tomatoes","2 lb clamshell","couscous (2 pints)"],
+  ["Chicken broth","6-pack (4 cartons needed)","wedding soup (8+ cups), pot pies (4 cups)"]],"costco"],
  ["Produce","",[
   ["Garlic","4 heads","about 38 cloves: makhani sauce, marinade, couscous, wedding soup, pot pie"],
   ["Fresh ginger","1 large piece (about 100 g)","makhani sauce, marinade, garnish"],
@@ -244,7 +264,6 @@ const groups=[
   ["Yellow onions","2","wedding soup, pot pie"],
   ["Carrots","7 to 8","wedding soup, pot pies"],
   ["Celery","2 bunches","wedding soup, pot pie, chicken salad (6 ribs)"],
-  ["Grape tomatoes","2 pints","couscous"],
   ["Scallions","1 bunch","couscous"],
   ["Baby spinach","1 container (5 oz)","wedding soup"],
   ["Coriander (cilantro)","2 bunches","couscous, Chicken Ruby garnish"],
@@ -254,19 +273,12 @@ const groups=[
   ["Fresh dill","1 small pack","makhani sauce"],
   ["Oregano, rosemary or sage","1 pack (6 sprigs)","couscous"],
   ["Lemons","2","couscous zest, chicken salad juice"],
-  ["Limes","a big bag (about 2 lb)","lime bars, plus 1 for the marinade"],
   ["Pomegranate","1","Chicken Ruby garnish"],
   ["Salad greens and toppings","for 8","Christmas Day salad"]]],
  ["Meat","",[
-  ["Boneless skinless chicken thighs","3 lb (1.4 kg)","Chicken Ruby, doubled"],
-  ["Costco roasted chickens","2","one whole for the chicken salad, one for the pot pies (4–6 cups)"],
   ["Ground beef","½ lb","wedding soup meatballs"],
-  ["Ground pork","½ lb","wedding soup meatballs"],
-  ["Breakfast sausage (Jimmy Dean)","2 lb","sausage gravy, 26th"]]],
+  ["Ground pork","½ lb","wedding soup meatballs"]]],
  ["Dairy","",[
-  ["Heavy cream","1½ quarts (6 cups)","lentil soup (4 cups), makhani sauce and Chicken Ruby"],
-  ["Whole milk","1 gallon","gravy (½ gal), pot pie"],
-  ["Parmesan wedge","12 oz","spaghetti (5 oz), couscous (3 oz), wedding soup and serving"],
   ["Feta","8 oz","couscous"],
   ["Full-fat Greek yogurt","1 small tub","marinade (150 g), chicken salad (2 tbsp), plus the general yogurt stock-up"],
   ["White miso paste","1 tub","spaghetti (¼ cup)"]]],
@@ -278,7 +290,6 @@ const groups=[
   ["Lentils","3 cans (15 oz)","lentil soup"],
   ["Whole tomatoes","3 cans (28 oz)","lentil soup"],
   ["Chopped tomatoes","2 cans (28 oz)","makhani sauce (1.6 kg)"],
-  ["Chicken broth","4 cartons (32 oz)","wedding soup (8+ cups), pot pies (4 cups)"],
   ["Vegetable stock","1 carton (32 oz)","couscous"],
   ["Acini di pepe, ditalini or orzo","1 small box","wedding soup"],
   ["Panko","1 box","wedding soup, spaghetti topping"],
@@ -303,29 +314,27 @@ const groups=[
   ["Black cardamom pods","4","makhani sauce"],
   ["Dried fenugreek leaves (kasuri methi)","2 tsp","makhani sauce"]]],
  ["Buy ready-made","",[
-  ["Quiches from Costco","for 8","Christmas morning"],
-  ["Bread, cheese and yogurt","lots","stock-up for the 19th–20th"],
   ["Crusty loaf","1 to 2","Solstice soup"],
-  ["Flatbreads or naan","for 8","Christmas Day"],
   ["Biscuits","for the group","biscuits and gravy, 26th"],
   ["Gingerbread house kits","1 per team","20th"],
   ["Cookies, icing and sprinkles","1 set","cookie decorating, 24th"],
   ["Yule log ingredients","list from Ally","Christmas Day dessert"]]],
- ["Keep stocked all week","No exact amounts needed.",[
-  ["Butter","plenty","lentil soup, makhani, gravy, pot pie, lime bars"],
+ ["Keep stocked all week","Check before you go. Butter and eggs are on the Costco list.",[
   ["All-purpose flour","plenty","gravy, pot pie, lime bars"],
-  ["Eggs","2 dozen","spaghetti (6), meatballs, egg wash, lime bars"],
   ["Sugar","plenty","lime bars, makhani sauce"],
   ["Kosher and fine sea salt","plenty",""],
   ["Black pepper","plenty",""],
   ["Olive oil","1 bottle","spaghetti, couscous, wedding soup"],
   ["Vegetable oil","about 2 cups","makhani sauce (350 ml), marinade"]]]
 ];
-const KEY="xmas26-shop";let ticks={};
+const KEY="xmas26-shop2";let ticks={};
 try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const id=(g,i)=>g.slice(0,4)+"-"+i;
+const id=(g,i)=>g.replace(/[^a-z]/gi,"").slice(0,16)+"-"+i;
+const storeOf=g=>g[3]==="costco"?"costco":"grocery";
+const STORES=[["costco","Costco","Buy these first. Pack sizes are Costco's, so some run over what the recipes need."],["grocery","Regular grocery store","Everything else, same quantities as the recipes."]];
 const list=document.getElementById("list");
-list.innerHTML=groups.map(([g,gn,items])=>`<div class="grp"><h3>${g}</h3>${gn?`<p class="gn">${gn}</p>`:""}${items.map((it,i)=>{const k=id(g,i);return `<label class="it${ticks[k]?" done":""}" for="${k}"><input type="checkbox" id="${k}" ${ticks[k]?"checked":""}><span><span class="t">${it[0]} <span class="q">${it[1]}</span></span>${it[2]?`<span class="f">${it[2]}</span>`:""}</span></label>`}).join("")}</div>`).join("");
+const card=([g,gn,items])=>`<div class="grp"><h3>${g}</h3>${gn?`<p class="gn">${gn}</p>`:""}${items.map((it,i)=>{const k=id(g,i);return `<label class="it${ticks[k]?" done":""}" for="${k}"><input type="checkbox" id="${k}" ${ticks[k]?"checked":""}><span><span class="t">${it[0]} <span class="q">${it[1]}</span></span>${it[2]?`<span class="f">${it[2]}</span>`:""}</span></label>`}).join("")}</div>`;
+list.innerHTML=STORES.map(([sk,sn,sd])=>`<div class="store"><h3 class="storeh">${sn}</h3><p class="gn">${sd}</p><div class="cols">${groups.filter(x=>storeOf(x)===sk).map(card).join("")}</div></div>`).join("");
 const total=groups.reduce((a,g)=>a+g[2].length,0);
 const count=document.getElementById("count");
 const upd=()=>{const n=Object.values(ticks).filter(Boolean).length;count.textContent=`${n} of ${total} ticked`};
@@ -333,7 +342,7 @@ upd();
 list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;ticks[c.id]=c.checked;c.closest(".it").classList.toggle("done",c.checked);try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(err){}upd()});
 document.getElementById("reset").addEventListener("click",()=>{ticks={};try{localStorage.removeItem(KEY)}catch(err){}list.querySelectorAll("input").forEach(i=>{i.checked=false;i.closest(".it").classList.remove("done")});upd()});
 const copyBtn=document.getElementById("copy");
-copyBtn.addEventListener("click",async()=>{const txt=groups.map(([g,,items])=>g+"\n"+items.map((it,i)=>`${ticks[id(g,i)]?"[x]":"[ ]"} ${it[0]}: ${it[1]}`).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copied"}catch(e){copyBtn.textContent="Copy failed"}setTimeout(()=>copyBtn.textContent="Copy list",1800)});
+copyBtn.addEventListener("click",async()=>{const txt=STORES.map(([sk,sn])=>sn.toUpperCase()+"\n\n"+groups.filter(x=>storeOf(x)===sk).map(([g,,items])=>g+"\n"+items.map((it,i)=>`${ticks[id(g,i)]?"[x]":"[ ]"} ${it[0]}: ${it[1]}`).join("\n")).join("\n\n")).join("\n\n\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copied"}catch(e){copyBtn.textContent="Copy failed"}setTimeout(()=>copyBtn.textContent="Copy list",1800)});
 }
 </script>
 </body>
