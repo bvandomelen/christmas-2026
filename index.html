@@ -146,7 +146,7 @@ body.rv #rview{display:block}
 
 <section class="band guests" id="guests"><div class="wrap">
   <h2>Who's here when</h2>
-  <p class="lead">Arrivals and departures from December 17 to 28. Ben and Molly are home throughout.</p>
+  <p class="lead">Arrivals and departures from December 17 to 28. Ben and Molly are home throughout. Shawn and Abby live here, and Gabriella is local.</p>
   <div class="stays" id="stays" role="table" aria-label="Who is staying on which days"></div>
   <div class="moves">
     <div class="mv in"><h3>Arrivals</h3><ul id="arr"></ul></div>
@@ -229,9 +229,9 @@ const R=[
 ];
 const RN=Object.fromEntries(R.map(r=>[r.id,r]));
 const days=[
- {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"7 people",meals:[["Make","Curry chicken salad (for the 19th or 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, and Gabriella is local."},
- {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"7 people",meals:[["Activity","Maybe gingerbread houses, if there's time and people want to"],["Dinner","Pearl couscous with creamy feta and chickpeas (8 servings)"]]},
- {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and Shawn and Abby join for the day. A triple batch makes 12 servings, enough for everyone with a little extra."},
+ {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad (for the 19th or 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
+ {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Maybe gingerbread houses, if there's time and people want to"],["Dinner","Pearl couscous with creamy feta and chickpeas (8 servings)"]]},
+ {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and it is Shawn and Abby's last dinner before they leave on the 22nd. A triple batch makes 12 servings, enough for everyone with a little extra."},
  {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
  {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
  {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
@@ -362,17 +362,17 @@ const groups=[
 const WD=["Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon"];
 const STAYS=[
  ["Gabriella",null,23,"Local · leaves Dec 23","var(--pine)"],
+ ["Shawn and Abby",null,22,"Live here · leave Dec 22","var(--clem)"],
  ["Ryan",17,23,"Dec 17 to 23","var(--pine)"],
  ["Mark and Mary",19,26,"Dec 19 to 26","var(--cran)"],
  ["Ally",19,28,"Dec 19 to 28","var(--cran)"],
  ["Jack",21,28,"Dec 21 to 28","var(--clem)"],
- ["Shawn and Abby",21,21,"Dec 21 only","var(--clem)"],
  ["Bob",23,28,"Dec 23 to 28","var(--pine)"],
  ["Jessie",24,28,"Dec 24 to 28","var(--cran)"]];
 document.getElementById("stays").innerHTML=`<div class="srow shead" aria-hidden="true"><span></span>${WD.map((w,i)=>`<span class="${i+17===25?"xm":""}"><b>${i+17}</b>${w[0]}</span>`).join("")}</div>`+STAYS.map(([n,a,z,t,c])=>`<div class="srow" role="row"><div class="who" role="cell">${n}<small>${t}</small></div><div class="track"></div><div class="bar${a?"":" loc"}" style="--c:${c};grid-column:${(a||17)-15}/${z-14}"></div></div>`).join("");
 const mv=(id,rows)=>document.getElementById(id).innerHTML=rows.map(([d,w,n,x])=>`<li><b>Dec ${d}</b><span>${n}<br><small>${w}${x?" · "+x:""}</small></span></li>`).join("");
-mv("arr",[[17,"Thursday","Ryan"],[19,"Saturday","Mark, Mary and Ally"],[21,"Monday","Jack, plus Shawn and Abby","Shawn and Abby for the day only"],[23,"Wednesday","Bob"],[24,"Thursday","Jessie"]]);
-mv("dep",[[23,"Wednesday","Ryan and Gabriella"],[26,"Saturday","Mark and Mary"],[28,"Monday","Bob, Jessie, Jack and Ally"]]);
+mv("arr",[[17,"Thursday","Ryan"],[19,"Saturday","Mark, Mary and Ally"],[21,"Monday","Jack"],[23,"Wednesday","Bob"],[24,"Thursday","Jessie"]]);
+mv("dep",[[22,"Tuesday","Shawn and Abby"],[23,"Wednesday","Ryan and Gabriella"],[26,"Saturday","Mark and Mary"],[28,"Monday","Bob, Jessie, Jack and Ally"]]);
 const KEY="xmas26-shop2";let ticks={};
 try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const id=(g,i)=>g.replace(/[^a-z]/gi,"").slice(0,16)+"-"+i;
