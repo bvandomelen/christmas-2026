@@ -127,6 +127,19 @@ body.rv #rview{display:block}
 .mv li b{font:400 17px/1.3 "Young Serif",Georgia,serif}
 .mv li small{color:var(--soft);font-size:13px}
 @media(max-width:620px){.marks{inset:36px 0 -3px}.stays{--cols:5.6em repeat(12,minmax(0,1fr))}.shead>span{font-size:11px}.shead b{font-size:14px}.who{font-size:14px;padding-right:6px}.who small{font-size:11.5px}.track,.bar{height:24px}}
+.cookies{background:var(--panel);border-top:6px solid var(--cran)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal button{all:unset;cursor:zoom-in;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1;border:1px solid var(--rule);background:var(--bg)}
+.gal button:focus-visible{outline:3px solid var(--clem);outline-offset:2px}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.gal button:hover img{transform:scale(1.05)}
+#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+#lb::backdrop{background:rgba(10,20,15,.85)}
+#lb img{display:block;max-width:94vw;max-height:84vh;border-radius:12px}
+#lb form{text-align:center;margin-top:10px}
+#lb button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:#1b1a19;font:600 16px Figtree,sans-serif;cursor:pointer}
+.meals a{color:var(--cran);font-weight:600}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}.gal button:hover img{transform:none}}
 @media(max-width:760px){.rbody{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.bead .ball{transition:none!important;transform:none!important}}
 </style>
@@ -137,7 +150,7 @@ body.rv #rview{display:block}
     <h1>Christmas Kitchen 2026</h1>
     <p>Nine days of meals from December 19 to 27, with headcounts, the make-ahead steps and one combined shopping list.</p>
   </div>
-  <nav class="nav"><a href="#guests">Who's here</a><a href="#schedule">Schedule</a><a href="#shopping">Shopping list</a><a href="#recipes">Recipes</a></nav>
+  <nav class="nav"><a href="#guests">Who's here</a><a href="#schedule">Schedule</a><a href="#shopping">Shopping list</a><a href="#recipes">Recipes</a><a href="#cookies">Cookies</a></nav>
 </div></header>
 
 <section class="garland band" aria-label="Days at a glance"><div class="wrap">
@@ -166,7 +179,7 @@ body.rv #rview{display:block}
   <div class="shophead">
     <div>
       <h2>Shopping list</h2>
-      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, and the spaghetti and couscous already at 2x. It is split by store: the Costco run first, then the regular grocery store for everything else.</p>
+      <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, the couscous tripled, the chicken salad doubled, and the spaghetti at 2x. It is split by store: the Costco run first, then the regular grocery store for everything else.</p>
     </div>
     <div class="tools"><span class="count" id="count"></span><button id="copy">Copy list</button><button class="ghost" id="reset">Clear ticks</button></div>
   </div>
@@ -188,20 +201,27 @@ body.rv #rview{display:block}
   <div class="recs" id="recs"></div>
 </div></section>
 
+<section class="band cookies" id="cookies"><div class="wrap">
+  <h2>Cookie inspiration</h2>
+  <p class="lead">Last time's cookies, for ideas on the 20th and the 24th. Tap a photo to see it larger.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+<dialog id="lb" aria-label="Cookie photo"><img id="lbi" alt=""><form method="dialog"><button aria-label="Close photo">Close</button></form></dialog>
+
 <div id="rview"></div>
 
 <script>
 {
 const C={easy:"#f3d9a4",veg:"#3f9a72",big:"#ef8a1f",home:"#ffffff"};
 const R=[
- {id:"curry-chicken-salad",name:"Curry chicken salad",when:"Dec 19–20",qty:"Big batch, your adjusted amounts",src:"Curry Chicken Salad.PNG",groups:[["Salad",[
-  ["1","whole Costco roasted chicken, meat diced"],["about 1 cup","mayonnaise (my estimate)"],["2 tbsp","Greek yogurt"],["3 tbsp","curry powder"],["about 2 tbsp","lemon juice (1 lemon, my estimate)"],["","fine salt"],["2","medium apples with peel, diced"],["6 ribs","celery, finely diced"],["½","red onion, finely diced"],["½ cup","raisins"],["¾ cup","roasted salted cashews, roughly chopped"]]]],
+ {id:"curry-chicken-salad",name:"Curry chicken salad",when:"Dec 19–20",qty:"Doubled, 2 chickens, your adjusted amounts",src:"Curry Chicken Salad.PNG",groups:[["Salad",[
+  ["2","whole Costco roasted chickens, meat diced"],["about 2 cups","mayonnaise (my estimate)"],["¼ cup","Greek yogurt"],["6 tbsp","curry powder"],["about ¼ cup","lemon juice (2 lemons, my estimate)"],["","fine salt"],["4","medium apples with peel, diced"],["12 ribs","celery, finely diced"],["1","red onion, finely diced"],["1 cup","raisins"],["1½ cups","roasted salted cashews, roughly chopped"]]]],
   notes:["No cilantro. Lemon juice instead of lime.","The mayo and lemon amounts are scaled from the original recipe, so adjust them to taste."]},
  {id:"makhani-sauce",name:"Makhani sauce",when:"Make Dec 19, freeze",qty:"Double batch, for Chicken Ruby",src:"Makhani Sauce.HEIC",groups:[["Sauce",[
   ["70 g","garlic (16–18 cloves)"],["350 ml","vegetable oil"],["40 g","fresh root ginger"],["1.6 kg","chopped tomatoes (2 × 28 oz cans)"],["4","bay leaves"],["12","green cardamom pods"],["4","black cardamom pods"],["4","cinnamon sticks"],["4 tsp","fine sea salt"],["3 tsp","deggi mirch chilli powder"],["60 g","butter"],["2 tsp","garam masala"],["40 g","granulated sugar"],["2 tbsp","runny honey"],["2 tsp","ground cumin"],["2 tsp","dried fenugreek leaves, crushed"],["1 tsp","fresh dill fronds"]]],["Add when reheating",[["160 ml","double (heavy) cream"]]]],
   notes:["Freeze without the cream. Move it to the fridge on the morning of the 24th to thaw."]},
- {id:"pearl-couscous",name:"Pearl couscous with creamy feta and chickpeas",when:"Dec 20",qty:"8 servings (2x)",src:"Pearl Couscous with Feta and Chickpeas.PNG",groups:[["Couscous",[
-  ["2 pints","grape tomatoes, halved"],["½ cup","sliced scallions"],["¼ cup","extra-virgin olive oil, plus more for drizzling"],["2 tbsp","balsamic vinegar, plus more for serving"],["4","fat garlic cloves, grated or minced"],["1 tbsp","kosher salt, plus more"],["1 tsp","black pepper, plus more"],["6","oregano, rosemary or sage sprigs"],["4 cups","vegetable stock or water"],["⅔ cup","chopped cilantro, dill or parsley, plus more"],["1 tsp","lemon zest (1 lemon)"],["1½ tsp","ground cumin"],["1 lb","pearl couscous (3 cups)"],["2 cans","chickpeas (15 oz), drained and rinsed"],["2 cups","feta, crumbled (8 oz)"],["⅔ cup","freshly grated Parmesan (3 oz)"]]]],
+ {id:"pearl-couscous",name:"Pearl couscous with creamy feta and chickpeas",when:"Dec 20",qty:"12 servings (3x)",src:"Pearl Couscous with Feta and Chickpeas.PNG",groups:[["Couscous",[
+  ["3 pints","grape tomatoes, halved"],["¾ cup","sliced scallions"],["6 tbsp","extra-virgin olive oil, plus more for drizzling"],["3 tbsp","balsamic vinegar, plus more for serving"],["6","fat garlic cloves, grated or minced"],["1½ tbsp","kosher salt, plus more"],["1½ tsp","black pepper, plus more"],["9","oregano, rosemary or sage sprigs"],["6 cups","vegetable stock or water"],["1 cup","chopped cilantro, dill or parsley, plus more"],["1½ tsp","lemon zest (2 lemons)"],["2¼ tsp","ground cumin"],["1½ lb","pearl couscous (4½ cups)"],["3 cans","chickpeas (15 oz), drained and rinsed"],["3 cups","feta, crumbled (12 oz)"],["1 cup","freshly grated Parmesan (4½ oz)"]]]],
   notes:["The screenshot ends at the Parmesan line, so check the recipe for anything after it."]},
  {id:"lentil-soup",name:"Brown butter lentil tomato soup",when:"Dec 21, Solstice",qty:"Tripled, 12 servings",src:"Lentil Tomato Soup.PNG",veg:1,groups:[["Soup",[
   ["12 tbsp","unsalted butter"],["4 cups","heavy cream"],["6","medium shallots, finely chopped"],["3 cans","whole tomatoes (28 oz)"],["3 cans","lentils (15 oz), rinsed"],["","salt"]]]],
@@ -232,12 +252,12 @@ const R=[
 ];
 const RN=Object.fromEntries(R.map(r=>[r.id,r]));
 const days=[
- {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad (for the 19th or 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
- {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Maybe gingerbread houses, if there's time and people want to"],["Dinner","Pearl couscous with creamy feta and chickpeas (8 servings)"]]},
+ {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad, doubled (for the 19th and 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
+ {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Cookie making and decorating. <a href='#cookies'>See last time's cookies</a>"],["Dinner","Pearl couscous with creamy feta and chickpeas, tripled (12 servings)"]]},
  {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and it is Shawn and Abby's last dinner before they leave on the 22nd. A triple batch makes 12 servings, enough for everyone with a little extra."},
  {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
  {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
- {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
+ {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating. <a href='#cookies'>See last time's cookies</a>"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
  {d:25,w:"Fri",k:"big",rec:["chicken-ruby","makhani-sauce","yule-log"],short:"Christmas",title:"Christmas Day",ppl:"8 people",meals:[["Breakfast","Quiches from Costco <span class='tag buy'>shop</span>"],["Lunch","Open, nothing planned yet"],["Dinner","Chicken Ruby, doubled, with makhani sauce"],["Sides","Flatbreads, rice and a salad"],["Dessert","Yule log (Ally's recipe)"]],prep:"Grill the marinated chicken, then simmer it in the reheated sauce with the cream. Garnish with ginger, coriander and pomegranate."},
  {d:26,w:"Sat",k:"easy",rec:["sausage-gravy"],short:"Easy day",title:"Boxing Day, easy day",ppl:"8, then 6",meals:[["Breakfast","Biscuits and sausage gravy"],["Dinner","Leftovers or pizza"]],note:"Mark and Mary leave today, so 8 at breakfast and 6 at dinner."},
  {d:27,w:"Sun",k:"home",rec:["italian-wedding-soup"],short:"Soup",title:"Wedding soup",ppl:"6 people",meals:[["Dinner","Italian wedding soup (6–8 servings)"]],note:"Last full day. Bob, Jessie, Jack and Ally leave on the 28th."}
@@ -276,7 +296,7 @@ window.addEventListener("hashchange",showR);showR();
 const groups=[
  ["Costco: ready-made","",[
   ["Quiches","for 8","Christmas morning"],
-  ["Roasted chickens","2","one whole for the chicken salad, one for the pot pies (4–6 cups)"],
+  ["Roasted chickens","3","two for the chicken salad, one for the pot pies (4–6 cups)"],
   ["Bread, cheese and yogurt","lots","stock-up for the 19th–20th"],
   ["Naan or flatbreads","for 8","Christmas Day"]],"costco"],
  ["Costco: meat","",[
@@ -287,58 +307,58 @@ const groups=[
   ["Eggs","2+ dozen","spaghetti (6), meatballs, egg wash, lime bars"],
   ["Heavy cream","6 cups (1½ quarts)","lentil soup (4 cups), makhani sauce and Chicken Ruby"],
   ["Whole milk","1 gallon","gravy (½ gal), pot pie"],
-  ["Parmesan wedge","1 (12 oz needed)","spaghetti (5 oz), couscous (3 oz), wedding soup and serving"]],"costco"],
+  ["Parmesan wedge","1 (14 oz needed)","spaghetti (5 oz), couscous (4½ oz), wedding soup and serving"]],"costco"],
  ["Costco: produce and pantry","",[
   ["Limes","3 lb bag","lime bars, plus 1 for the marinade"],
-  ["Grape tomatoes","2 lb clamshell","couscous (2 pints)"],
+  ["Grape tomatoes","2 lb clamshell","couscous (3 pints)"],
   ["Better Than Bouillon chicken base","1 jar","makes the broth for the wedding soup (8+ cups) and pot pies (4 cups): 1 tsp per cup of water, about 4 tbsp in all"]],"costco"],
  ["Produce","",[
-  ["Garlic","4 heads","about 38 cloves: makhani sauce, marinade, couscous, wedding soup, pot pie"],
+  ["Garlic","4 heads","about 40 cloves: makhani sauce, marinade, couscous, wedding soup, pot pie"],
   ["Fresh ginger","1 large piece (about 100 g)","makhani sauce, marinade, garnish"],
   ["Shallots","6 medium","lentil soup"],
   ["Yellow onions","2","wedding soup, pot pie"],
   ["Carrots","7 to 8","wedding soup, pot pies"],
-  ["Celery","2 bunches","wedding soup, pot pie, chicken salad (6 ribs)"],
+  ["Celery","2 large bunches","wedding soup, pot pie, chicken salad (12 ribs)"],
   ["Scallions","1 bunch","couscous"],
   ["Baby spinach","1 container (5 oz)","wedding soup"],
   ["Coriander (cilantro)","2 bunches","couscous, Chicken Ruby garnish"],
-  ["Apples","2 medium","chicken salad"],
-  ["Red onion","1","chicken salad (half)"],
+  ["Apples","4 medium","chicken salad"],
+  ["Red onion","1","chicken salad"],
   ["Flat-leaf parsley","1 bunch","wedding soup meatballs"],
   ["Fresh dill","1 small pack","makhani sauce"],
-  ["Oregano, rosemary or sage","1 pack (6 sprigs)","couscous"],
-  ["Lemons","2","couscous zest, chicken salad juice"],
+  ["Oregano, rosemary or sage","2 packs (9 sprigs)","couscous"],
+  ["Lemons","3","couscous zest (2), chicken salad juice (2). Zest them before you juice them"],
   ["Pomegranate","1","Chicken Ruby garnish"],
   ["Salad greens and toppings","for 8","Christmas Day salad"]]],
  ["Meat","",[
   ["Ground beef","½ lb","wedding soup meatballs"],
   ["Ground pork","½ lb","wedding soup meatballs"]]],
  ["Dairy","",[
-  ["Feta","8 oz","couscous"],
-  ["Full-fat Greek yogurt","1 small tub","marinade (150 g), chicken salad (2 tbsp), plus the general yogurt stock-up"],
+  ["Feta","12 oz","couscous"],
+  ["Full-fat Greek yogurt","1 small tub","marinade (150 g), chicken salad (¼ cup), plus the general yogurt stock-up"],
   ["White miso paste","1 tub","spaghetti (¼ cup)"]]],
  ["Pantry","",[
   ["Dry spaghetti","1½ lb","harissa miso spaghetti"],
   ["Harissa","1 jar","spaghetti (¼ cup)"],
-  ["Pearl couscous","1 lb","couscous"],
-  ["Chickpeas","2 cans (15 oz)","couscous"],
+  ["Pearl couscous","1½ lb","couscous"],
+  ["Chickpeas","3 cans (15 oz)","couscous"],
   ["Lentils","3 cans (15 oz)","lentil soup"],
   ["Whole tomatoes","3 cans (28 oz)","lentil soup"],
   ["Chopped tomatoes","2 cans (28 oz)","makhani sauce (1.6 kg)"],
-  ["Vegetable stock","1 carton (32 oz)","couscous"],
+  ["Vegetable stock","2 cartons (32 oz)","couscous (6 cups)"],
   ["Acini di pepe, ditalini or orzo","1 small box","wedding soup"],
   ["Panko","1 box","wedding soup, spaghetti topping"],
   ["Balsamic vinegar","if low","couscous"],
   ["Honey","if low","makhani sauce"],
   ["Rice","3 cups dry","Christmas Day"],
-  ["Mayonnaise","1 jar","chicken salad (about 1 cup)"],
-  ["Raisins","1 small box","chicken salad (½ cup)"],
-  ["Roasted salted cashews","1 small bag","chicken salad (¾ cup)"],
+  ["Mayonnaise","1 large jar (30 oz)","chicken salad (about 2 cups)"],
+  ["Raisins","1 box","chicken salad (1 cup)"],
+  ["Roasted salted cashews","1 bag (8 oz)","chicken salad (1½ cups)"],
   ["Pie crust","2 boxes (4 crusts)","pot pies"],
   ["Frozen mixed vegetables","2 bags (16 oz)","pot pies (4 cups)"]]],
  ["Spices","Check the cupboard first. An Indian grocer has the last four.",[
-  ["Ground cumin","about 7 tsp","marinade, makhani sauce, couscous"],
-  ["Curry powder","3 tbsp","chicken salad"],
+  ["Ground cumin","about 8 tsp","marinade, makhani sauce, couscous"],
+  ["Curry powder","6 tbsp (1 full jar)","chicken salad"],
   ["Garam masala","3 tsp","marinade, makhani sauce"],
   ["Bay leaves","4","makhani sauce"],
   ["Cinnamon sticks","4","makhani sauce"],
@@ -351,8 +371,7 @@ const groups=[
  ["Buy ready-made","",[
   ["Crusty loaf","1 to 2","Solstice soup"],
   ["Biscuits","for the group","biscuits and gravy, 26th"],
-  ["Gingerbread house kits","1 per team","20th"],
-  ["Cookies, icing and sprinkles","1 set","cookie decorating, 24th"],
+  ["Icing, food colouring and sprinkles","plenty","cookie making on the 20th and decorating on the 24th. The dough uses the butter, flour, sugar and eggs you keep stocked"],
   ["Yule log ingredients","list from Ally","Christmas Day dessert"]]],
  ["Keep stocked all week","Check before you go. Butter and eggs are on the Costco list.",[
   ["All-purpose flour","plenty","gravy, pot pie, lime bars"],
@@ -376,7 +395,11 @@ document.getElementById("stays").innerHTML=`<div class="marks" aria-hidden="true
 const mv=(id,rows)=>document.getElementById(id).innerHTML=rows.map(([d,w,n,x])=>`<li><b>Dec ${d}</b><span>${n}<br><small>${w}${x?" · "+x:""}</small></span></li>`).join("");
 mv("arr",[[17,"Thursday","Ryan"],[19,"Saturday","Mark, Mary and Ally"],[21,"Monday","Jack"],[23,"Wednesday","Bob"],[24,"Thursday","Jessie"]]);
 mv("dep",[[22,"Tuesday","Shawn and Abby"],[23,"Wednesday","Ryan and Gabriella"],[26,"Saturday","Mark and Mary"],[28,"Monday","Bob, Jessie, Jack and Ally"]]);
-const KEY="xmas26-shop2";let ticks={};
+const gal=document.getElementById("gal"),lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
+gal.innerHTML=Array.from({length:10},(_,i)=>{const n=String(i+1).padStart(2,"0");return `<button type="button" data-n="${n}" aria-label="Open cookie photo ${i+1} of 10"><img src="cookies/${n}-t.jpg" width="480" height="480" loading="lazy" alt="Decorated Christmas sugar cookies, photo ${i+1}"></button>`}).join("");
+gal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lbi.src=`cookies/${b.dataset.n}.jpg`;lbi.alt=b.querySelector("img").alt;lb.showModal()});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+const KEY="xmas26-shop3";let ticks={};
 try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const id=(g,i)=>g.replace(/[^a-z]/gi,"").slice(0,16)+"-"+i;
 const storeOf=g=>g[3]==="costco"?"costco":"grocery";
