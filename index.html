@@ -60,6 +60,7 @@ h3{font-size:21px}
 .shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
 .shophead p{margin:4px 0 0;color:var(--soft);max-width:62ch}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sync{font-size:13px;opacity:.7;margin:6px 0 0;min-height:1.2em}
 button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pine);background:var(--pine);color:light-dark(#fff,#0f1d17);cursor:pointer}
 button.ghost{background:transparent;color:var(--pine)}
 button:focus-visible{outline:3px solid var(--clem);outline-offset:2px}
@@ -182,6 +183,7 @@ body.rv #rview{display:block}
       <p>Every recipe combined and scaled: Chicken Ruby, its makhani sauce doubled, the lentil soup tripled, the couscous tripled, the chicken salad doubled, and the spaghetti at 2x. It is split by store: the Costco run first, then the regular grocery store for everything else. Each store also has a Requests group for things people asked us to buy.</p>
     </div>
     <div class="tools"><span class="count" id="count"></span><button id="copy">Copy list</button><button class="ghost" id="reset">Clear ticks</button></div>
+    <p class="sync" id="sync" role="status"></p>
   </div>
   <div class="open">
     <h3>Still to sort out</h3>
@@ -251,48 +253,6 @@ const R=[
   ["3 tbsp","olive oil"],["1","large yellow onion, chopped"],["3","medium carrots, diced"],["2–3","large celery ribs, diced"],["2","large garlic cloves, minced"],["","kosher salt and black pepper"],["8 cups","chicken broth, plus more"],["½ cup","acini di pepe, ditalini or orzo"],["3 cups","packed baby spinach"],["","grated Parmesan, for serving"]]]]}
 ];
 const RN=Object.fromEntries(R.map(r=>[r.id,r]));
-const days=[
- {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad, doubled (for the 19th and 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
- {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Cookie making and decorating. <a href='#cookies'>See last time's cookies</a>"],["Dinner","Pearl couscous with creamy feta and chickpeas, tripled (12 servings)"]]},
- {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and it is Shawn and Abby's last dinner before they leave on the 22nd. A triple batch makes 12 servings, enough for everyone with a little extra."},
- {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
- {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
- {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating. <a href='#cookies'>See last time's cookies</a>"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
- {d:25,w:"Fri",k:"big",rec:["chicken-ruby","makhani-sauce","yule-log"],short:"Christmas",title:"Christmas Day",ppl:"8 people",meals:[["Breakfast","Quiches from Costco <span class='tag buy'>shop</span>"],["Lunch","Open, nothing planned yet"],["Dinner","Chicken Ruby, doubled, with makhani sauce"],["Sides","Flatbreads, rice and a salad"],["Dessert","Yule log (Ally's recipe)"]],prep:"Grill the marinated chicken, then simmer it in the reheated sauce with the cream. Garnish with ginger, coriander and pomegranate."},
- {d:26,w:"Sat",k:"easy",rec:["sausage-gravy"],short:"Easy day",title:"Boxing Day, easy day",ppl:"8, then 6",meals:[["Breakfast","Biscuits and sausage gravy"],["Dinner","Leftovers or pizza"]],note:"Mark and Mary leave today, so 8 at breakfast and 6 at dinner."},
- {d:27,w:"Sun",k:"home",rec:["italian-wedding-soup"],short:"Soup",title:"Wedding soup",ppl:"6 people",meals:[["Dinner","Italian wedding soup (6–8 servings)"]],note:"Last full day. Bob, Jessie, Jack and Ally leave on the 28th."}
-];
-const beads=document.getElementById("beads");
-beads.insertAdjacentHTML("beforeend",days.map(x=>`<a class="bead" href="#d${x.d}"><div class="ball" style="background:${C[x.k]};color:${x.k==="home"||x.k==="easy"?"#7a1222":"#fff"}">${x.d}</div><small>${x.w}<br>${x.short}</small></a>`).join(""));
-document.getElementById("days").innerHTML=days.map(x=>`<li class="day" id="d${x.d}">
- <div class="when"><b>Dec ${x.d}</b><span>${x.w==="Sat"?"Saturday":x.w==="Sun"?"Sunday":x.w==="Mon"?"Monday":x.w==="Tue"?"Tuesday":x.w==="Wed"?"Wednesday":x.w==="Thu"?"Thursday":"Friday"}</span></div>
- <div><div class="dh"><h3>${x.title}</h3>${x.ppl?`<span class="ppl">${x.ppl}</span>`:""}</div>
- <ul class="meals">${x.meals.map(m=>`<li><span class="m">${m[0]}</span><span>${m[1]}</span></li>`).join("")}</ul>
- ${x.note?`<div class="note">${x.note}</div>`:""}
- ${x.prep?`<div class="prep"><b>Make ahead:</b> ${x.prep}</div>`:""}
- ${x.rec?`<div class="chips">${x.rec.map(r=>`<a href="#r-${r}">${RN[r].name}</a>`).join("")}</div>`:""}</div></li>`).join("");
-document.getElementById("recs").innerHTML=R.map(r=>`<a class="rc" href="#r-${r.id}"><h3>${r.name}</h3><span>${r.when} · ${r.qty}</span></a>`).join("");
-const RK="xmas26-rec";let rt={};
-try{rt=JSON.parse(localStorage.getItem(RK)||"{}")}catch(e){}
-const rv=document.getElementById("rview");
-const showR=()=>{const h=location.hash.slice(1);const r=h.startsWith("r-")&&RN[h.slice(2)];
- document.body.classList.toggle("rv",!!r);
- if(!r){rv.innerHTML="";return}
- const day=days.filter(x=>x.rec&&x.rec.includes(r.id));
- rv.innerHTML=`<header class="band rhead"><div class="wrap"><a class="back" href="#recipes">← All recipes</a><h1>${r.name}</h1>
-  <div class="rmeta"><span><b>When:</b> ${r.when}</span><span><b>Quantity:</b> ${r.qty}</span>${r.src?`<span><b>Photo:</b> ${r.src}</span>`:""}</div></div></header>
-  <section class="band"><div class="wrap rbody"><div>
-  ${r.groups.length?r.groups.map((g,gi)=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((it,i)=>{const k=r.id+"-"+gi+"-"+i;return `<label class="it${rt[k]?" done":""}" for="${k}"><input type="checkbox" data-r="1" id="${k}" ${rt[k]?"checked":""}><span class="t">${it[0]?`<span class="q">${it[0]}</span> `:""}${it[1]}</span></label>`}).join("")}</div>`).join(""):`<div class="open"><h3>No ingredients yet</h3><p>${r.notes[0]}</p></div>`}
-  </div><div class="side">
-  ${r.notes&&r.groups.length?r.notes.map(n=>`<div class="prep">${n}</div>`).join(""):""}
-  <div class="tools"><button class="ghost" id="rreset">Clear ticks</button></div>
-  ${day.length?`<div class="chips">${day.map(x=>`<a href="#d${x.d}">Dec ${x.d} in the schedule</a>`).join("")}</div>`:""}
-  </div></div></section>`;
- window.scrollTo(0,0)};
-rv.addEventListener("change",e=>{const c=e.target;if(!c.dataset.r)return;rt[c.id]=c.checked;c.closest(".it").classList.toggle("done",c.checked);try{localStorage.setItem(RK,JSON.stringify(rt))}catch(err){}});
-rv.addEventListener("click",e=>{if(e.target.id!=="rreset")return;const h=location.hash.slice(3);for(const k of Object.keys(rt))if(k.startsWith(h+"-"))delete rt[k];try{localStorage.setItem(RK,JSON.stringify(rt))}catch(err){}showR()});
-window.addEventListener("hashchange",showR);showR();
-
 const groups=[
  ["Costco: ready-made","",[
   ["Quiches","for 8","Christmas morning"],
@@ -391,6 +351,78 @@ const groups=[
   ["Olive oil","1 bottle","spaghetti, couscous, wedding soup"],
   ["Vegetable oil","about 2 cups","makhani sauce (350 ml), marinade"]]]
 ];
+/* Ticks. Each one is keyed by the item's own words, so reordering the lists keeps it. They are kept in the page's database when there is one (so they outlast page updates and reach other devices), and always in this browser as a fallback. */
+const slug=s=>String(s).replace(/<[^>]*>/g," ").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70);
+const keysFor=(pre,rows)=>{const b=rows.map(([n])=>pre+slug(n)),c={};b.forEach(k=>c[k]=(c[k]||0)+1);const k2=b.map((k,i)=>c[k]>1?k+"--"+slug(rows[i][1]).slice(0,30):k),d={};return k2.map(k=>{d[k]=(d[k]||0)+1;return d[k]>1?k+"-"+d[k]:k})};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TK="xmas26-ticks",PK="xmas26-unsent",MK="xmas26-sent-once";
+const SK=keysFor("s-",groups.flatMap(g=>g[2].map(it=>[it[0],g[0]])));
+const skOf={};{let n=0;groups.forEach(g=>g[2].forEach((it,i)=>skOf[g[0]+"\u0000"+i]=SK[n++]))}
+const sk=(g,i)=>skOf[g+"\u0000"+i];
+const rkOf={};R.forEach(r=>{const ks=keysFor("r-"+r.id+"-",r.groups.flatMap(g=>g[1].map(it=>[it[1],g[0]])));let n=0;r.groups.forEach((g,gi)=>g[1].forEach((it,i)=>rkOf[r.id+"-"+gi+"-"+i]=ks[n++]))});
+let T=lsGet(TK),P=lsGet(PK)||{};
+if(!T){T={};/* first visit with this version: carry over ticks saved under the old position-based names */
+ const os=lsGet("xmas26-shop3")||{},or=lsGet("xmas26-rec")||{};
+ groups.forEach(g=>g[2].forEach((it,i)=>{if(os[g[0].replace(/[^a-z]/gi,"").slice(0,16)+"-"+i])T[sk(g[0],i)]=true}));
+ for(const k in rkOf)if(or[k])T[rkOf[k]]=true;
+ lsSet(TK,T)}
+const saveT=()=>{lsSet(TK,T);lsSet(PK,P)};
+let col=null,readOnly=false,live=false,running=0;const busy={},hold={},queue=[];
+const syncEl=document.getElementById("sync");
+const note=()=>{if(syncEl)syncEl.textContent=!col?"Ticks are saved in this browser":readOnly?"Your ticks are saved in this browser only":Object.keys(P).length?"Saving ticks…":live?"Ticks saved to this page, on all your devices":"Loading saved ticks…"};
+let paint=()=>{};
+const pump=()=>{while(col&&!readOnly&&running<4&&queue.length){const k=queue.shift();if(busy[k]||!(k in P))continue;const want=P[k];busy[k]=1;running++;
+ (want?col.doc(k).set({on:true}):col.doc(k).delete()).then(()=>{if(P[k]===want){delete P[k];hold[k]=want;setTimeout(()=>{delete hold[k]},8000);saveT()}},e=>{if(e&&e.code==="invalid_argument")readOnly=true}).then(()=>{delete busy[k];running--;if(k in P&&P[k]!==want)queue.push(k);note();pump()})}};
+const sendAll=()=>{for(const k in P)if(!busy[k]&&!queue.includes(k))queue.push(k);pump();note()};
+const setTick=(k,on)=>{if(on)T[k]=true;else delete T[k];P[k]=!!on;saveT();if(col&&!readOnly){if(!queue.includes(k))queue.push(k);pump()}else if(!col){delete P[k];lsSet(PK,P)}note()};
+const onSnap=s=>{if(s.metadata&&s.metadata.fromCache)return;const n={};s.docs.forEach(d=>{const x=d.data();if(x&&x.on)n[d.id]=true});
+ if(!lsGet(MK)){for(const k in T)if(!n[k]&&!(k in P))P[k]=true;lsSet(MK,1)}/* once per browser: send up ticks made before syncing existed */
+ for(const k in hold){if(hold[k])n[k]=true;else delete n[k]}
+ for(const k in P){if(P[k])n[k]=true;else delete n[k]}
+ T=n;live=true;saveT();paint();sendAll()};
+if(window.claude&&typeof window.claude.use==="function")window.claude.use("db").then(db=>{if(!db)return;col=db.collection("ticks");note();col.onSnapshot(onSnap,()=>{col=null;note()});
+ addEventListener("online",sendAll);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sendAll()})},()=>{});
+const days=[
+ {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad, doubled (for the 19th and 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
+ {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Cookie making and decorating. <a href='#cookies'>See last time's cookies</a>"],["Dinner","Pearl couscous with creamy feta and chickpeas, tripled (12 servings)"]]},
+ {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and it is Shawn and Abby's last dinner before they leave on the 22nd. A triple batch makes 12 servings, enough for everyone with a little extra."},
+ {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
+ {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
+ {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating. <a href='#cookies'>See last time's cookies</a>"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
+ {d:25,w:"Fri",k:"big",rec:["chicken-ruby","makhani-sauce","yule-log"],short:"Christmas",title:"Christmas Day",ppl:"8 people",meals:[["Breakfast","Quiches from Costco <span class='tag buy'>shop</span>"],["Lunch","Open, nothing planned yet"],["Dinner","Chicken Ruby, doubled, with makhani sauce"],["Sides","Flatbreads, rice and a salad"],["Dessert","Yule log (Ally's recipe)"]],prep:"Grill the marinated chicken, then simmer it in the reheated sauce with the cream. Garnish with ginger, coriander and pomegranate."},
+ {d:26,w:"Sat",k:"easy",rec:["sausage-gravy"],short:"Easy day",title:"Boxing Day, easy day",ppl:"8, then 6",meals:[["Breakfast","Biscuits and sausage gravy"],["Dinner","Leftovers or pizza"]],note:"Mark and Mary leave today, so 8 at breakfast and 6 at dinner."},
+ {d:27,w:"Sun",k:"home",rec:["italian-wedding-soup"],short:"Soup",title:"Wedding soup",ppl:"6 people",meals:[["Dinner","Italian wedding soup (6–8 servings)"]],note:"Last full day. Bob, Jessie, Jack and Ally leave on the 28th."}
+];
+const beads=document.getElementById("beads");
+beads.insertAdjacentHTML("beforeend",days.map(x=>`<a class="bead" href="#d${x.d}"><div class="ball" style="background:${C[x.k]};color:${x.k==="home"||x.k==="easy"?"#7a1222":"#fff"}">${x.d}</div><small>${x.w}<br>${x.short}</small></a>`).join(""));
+document.getElementById("days").innerHTML=days.map(x=>`<li class="day" id="d${x.d}">
+ <div class="when"><b>Dec ${x.d}</b><span>${x.w==="Sat"?"Saturday":x.w==="Sun"?"Sunday":x.w==="Mon"?"Monday":x.w==="Tue"?"Tuesday":x.w==="Wed"?"Wednesday":x.w==="Thu"?"Thursday":"Friday"}</span></div>
+ <div><div class="dh"><h3>${x.title}</h3>${x.ppl?`<span class="ppl">${x.ppl}</span>`:""}</div>
+ <ul class="meals">${x.meals.map(m=>`<li><span class="m">${m[0]}</span><span>${m[1]}</span></li>`).join("")}</ul>
+ ${x.note?`<div class="note">${x.note}</div>`:""}
+ ${x.prep?`<div class="prep"><b>Make ahead:</b> ${x.prep}</div>`:""}
+ ${x.rec?`<div class="chips">${x.rec.map(r=>`<a href="#r-${r}">${RN[r].name}</a>`).join("")}</div>`:""}</div></li>`).join("");
+document.getElementById("recs").innerHTML=R.map(r=>`<a class="rc" href="#r-${r.id}"><h3>${r.name}</h3><span>${r.when} · ${r.qty}</span></a>`).join("");
+const rv=document.getElementById("rview");
+const showR=()=>{const h=location.hash.slice(1);const r=h.startsWith("r-")&&RN[h.slice(2)];
+ document.body.classList.toggle("rv",!!r);
+ if(!r){rv.innerHTML="";return}
+ const day=days.filter(x=>x.rec&&x.rec.includes(r.id));
+ rv.innerHTML=`<header class="band rhead"><div class="wrap"><a class="back" href="#recipes">← All recipes</a><h1>${r.name}</h1>
+  <div class="rmeta"><span><b>When:</b> ${r.when}</span><span><b>Quantity:</b> ${r.qty}</span>${r.src?`<span><b>Photo:</b> ${r.src}</span>`:""}</div></div></header>
+  <section class="band"><div class="wrap rbody"><div>
+  ${r.groups.length?r.groups.map((g,gi)=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((it,i)=>{const k=rkOf[r.id+"-"+gi+"-"+i];return `<label class="it${T[k]?" done":""}" for="${k}"><input type="checkbox" data-r="1" data-k="${k}" id="${k}" ${T[k]?"checked":""}><span class="t">${it[0]?`<span class="q">${it[0]}</span> `:""}${it[1]}</span></label>`}).join("")}</div>`).join(""):`<div class="open"><h3>No ingredients yet</h3><p>${r.notes[0]}</p></div>`}
+  </div><div class="side">
+  ${r.notes&&r.groups.length?r.notes.map(n=>`<div class="prep">${n}</div>`).join(""):""}
+  <div class="tools"><button class="ghost" id="rreset">Clear ticks</button></div>
+  ${day.length?`<div class="chips">${day.map(x=>`<a href="#d${x.d}">Dec ${x.d} in the schedule</a>`).join("")}</div>`:""}
+  </div></div></section>`;
+ window.scrollTo(0,0)};
+rv.addEventListener("change",e=>{const c=e.target;if(!c.dataset.r)return;c.closest(".it").classList.toggle("done",c.checked);setTick(c.dataset.k,c.checked)});
+rv.addEventListener("click",e=>{if(e.target.id!=="rreset")return;rv.querySelectorAll("input[data-k]").forEach(i=>{if(T[i.dataset.k])setTick(i.dataset.k,false)});paint()});
+window.addEventListener("hashchange",showR);showR();
+
 const WD=["Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon"];
 const STAYS=[
  ["Gabriella",null,23,"Local · leaves Dec 23","var(--pine)"],
@@ -409,22 +441,20 @@ const gal=document.getElementById("gal"),lb=document.getElementById("lb"),lbi=do
 gal.innerHTML=Array.from({length:10},(_,i)=>{const n=String(i+1).padStart(2,"0");return `<button type="button" data-n="${n}" aria-label="Open cookie photo ${i+1} of 10"><img src="cookies/${n}-t.jpg" width="480" height="480" loading="lazy" alt="Decorated Christmas sugar cookies, photo ${i+1}"></button>`}).join("");
 gal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lbi.src=`cookies/${b.dataset.n}.jpg`;lbi.alt=b.querySelector("img").alt;lb.showModal()});
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-const KEY="xmas26-shop3";let ticks={};
-try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const id=(g,i)=>g.replace(/[^a-z]/gi,"").slice(0,16)+"-"+i;
 const storeOf=g=>g[3]==="costco"?"costco":"grocery";
 const STORES=[["costco","Costco","Buy these first. Pack sizes are Costco's, so some run over what the recipes need."],["grocery","Regular grocery store","Everything else, same quantities as the recipes."]];
 const list=document.getElementById("list");
-const card=([g,gn,items])=>`<div class="grp"><h3>${g}</h3>${gn?`<p class="gn">${gn}</p>`:""}${items.map((it,i)=>{const k=id(g,i);return `<label class="it${ticks[k]?" done":""}" for="${k}"><input type="checkbox" id="${k}" ${ticks[k]?"checked":""}><span><span class="t">${it[0]} <span class="q">${it[1]}</span></span>${it[2]?`<span class="f">${it[2]}</span>`:""}</span></label>`}).join("")}</div>`;
+const card=([g,gn,items])=>`<div class="grp"><h3>${g}</h3>${gn?`<p class="gn">${gn}</p>`:""}${items.map((it,i)=>{const k=sk(g,i);return `<label class="it${T[k]?" done":""}" for="${k}"><input type="checkbox" data-k="${k}" id="${k}" ${T[k]?"checked":""}><span><span class="t">${it[0]} <span class="q">${it[1]}</span></span>${it[2]?`<span class="f">${it[2]}</span>`:""}</span></label>`}).join("")}</div>`;
 list.innerHTML=STORES.map(([sk,sn,sd])=>`<div class="store"><h3 class="storeh">${sn}</h3><p class="gn">${sd}</p><div class="cols">${groups.filter(x=>storeOf(x)===sk).map(card).join("")}</div></div>`).join("");
 const total=groups.reduce((a,g)=>a+g[2].length,0);
 const count=document.getElementById("count");
-const upd=()=>{const n=Object.values(ticks).filter(Boolean).length;count.textContent=`${n} of ${total} ticked`};
-upd();
-list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;ticks[c.id]=c.checked;c.closest(".it").classList.toggle("done",c.checked);try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(err){}upd()});
-document.getElementById("reset").addEventListener("click",()=>{ticks={};try{localStorage.removeItem(KEY)}catch(err){}list.querySelectorAll("input").forEach(i=>{i.checked=false;i.closest(".it").classList.remove("done")});upd()});
+const upd=()=>{const n=SK.filter(k=>T[k]).length;count.textContent=`${n} of ${total} ticked`};
+paint=()=>{document.querySelectorAll("input[data-k]").forEach(i=>{const on=!!T[i.dataset.k];if(i.checked!==on)i.checked=on;i.closest(".it").classList.toggle("done",on)});upd();note()};
+upd();note();
+list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;c.closest(".it").classList.toggle("done",c.checked);setTick(c.dataset.k,c.checked);upd()});
+document.getElementById("reset").addEventListener("click",()=>{SK.forEach(k=>{if(T[k])setTick(k,false)});paint()});
 const copyBtn=document.getElementById("copy");
-copyBtn.addEventListener("click",async()=>{const txt=STORES.map(([sk,sn])=>sn.toUpperCase()+"\n\n"+groups.filter(x=>storeOf(x)===sk).map(([g,,items])=>g+"\n"+items.map((it,i)=>`${ticks[id(g,i)]?"[x]":"[ ]"} ${it[0]}: ${it[1]}`).join("\n")).join("\n\n")).join("\n\n\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copied"}catch(e){copyBtn.textContent="Copy failed"}setTimeout(()=>copyBtn.textContent="Copy list",1800)});
+copyBtn.addEventListener("click",async()=>{const txt=STORES.map(([sk,sn])=>sn.toUpperCase()+"\n\n"+groups.filter(x=>storeOf(x)===sk).map(([g,,items])=>g+"\n"+items.map((it,i)=>`${T[sk(g,i)]?"[x]":"[ ]"} ${it[0]}: ${it[1]}`).join("\n")).join("\n\n")).join("\n\n\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copied"}catch(e){copyBtn.textContent="Copy failed"}setTimeout(()=>copyBtn.textContent="Copy list",1800)});
 }
 </script>
 </body>
