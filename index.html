@@ -188,7 +188,7 @@ body.rv #rview{display:block}
     <ul>
       <li>Yule log ingredients are coming from Ally.</li>
       <li>The couscous screenshot cut off at the Parmesan line, so check the rest of that recipe for anything else.</li>
-      <li>Biscuits for the 26th and the Christmas Day flatbreads are listed as shop-bought. Move them to baking if you're making them.</li>
+      <li>Biscuits for the 22nd and the Christmas Day flatbreads are listed as shop-bought. Move them to baking if you're making them.</li>
     </ul>
   </div>
   <div id="list"></div>
@@ -243,7 +243,7 @@ const R=[
   ["","ginger matchsticks"],["","chopped coriander leaves"],["2 tbsp","pomegranate seeds"],["","steamed rice, flatbreads and salad"]]]],
   notes:["Marinate 6–24 hours. Grill 8–10 minutes until charred, then simmer gently in the sauce with the cream for 10 minutes."]},
  {id:"yule-log",name:"Yule log",when:"Dec 25, dessert",qty:"Ally's recipe",groups:[],notes:["Waiting on the ingredient list from Ally."]},
- {id:"sausage-gravy",name:"Biscuits and sausage gravy",when:"Dec 26, breakfast",qty:"As written",src:"Sausage Gravy.HEIC",groups:[["Gravy",[
+ {id:"sausage-gravy",name:"Biscuits and sausage gravy",when:"Dec 22, breakfast, made by Mary",qty:"As written",src:"Sausage Gravy.HEIC",groups:[["Gravy",[
   ["2 lb","Jimmy Dean breakfast sausage"],["about 1 cup","flour, added until it stays white"],["½ gal","whole milk"],["1–2 tbsp","butter"],["lots","black pepper"],["","salt, to taste"]]],["To serve",[["","biscuits"]]]],
   notes:["The cookbook page leaves out the flour amount, so add it a heaping spoonful at a time."]},
  {id:"italian-wedding-soup",name:"Italian wedding soup",when:"Dec 27",qty:"1x, 6–8 servings",src:"Italian Wedding Soup 1.PNG and 2.PNG",groups:[["Meatballs",[
@@ -255,11 +255,11 @@ const days=[
  {d:19,w:"Sat",k:"home",rec:["curry-chicken-salad","makhani-sauce"],short:"Shop",title:"Shopping day",ppl:"9 people",meals:[["Make","Curry chicken salad, doubled (for the 19th and 20th)"],["Buy","Lots of bread, cheese and yogurt <span class='tag buy'>shop</span>"]],prep:"Make the double batch of makhani sauce and freeze it without the cream. The cream goes in when you reheat it on Christmas Day.",note:"Mark, Mary and Ally arrive. Ryan has been here since the 17th, Gabriella is local, and Shawn and Abby live here."},
  {d:20,w:"Sun",k:"home",rec:["pearl-couscous"],short:"Couscous",title:"Couscous night",ppl:"9 people",meals:[["Activity","Cookie making and decorating. <a href='#cookies'>See last time's cookies</a>"],["Dinner","Pearl couscous with creamy feta and chickpeas, tripled (12 servings)"]]},
  {d:21,w:"Mon",k:"veg",rec:["lentil-soup","lime-bars"],short:"Solstice",title:"Solstice",ppl:"10 people",meals:[["Dinner","Brown butter lentil tomato soup, tripled <span class='tag veg'>vegetarian</span>"],["Side","A good loaf of bread <span class='tag buy'>shop</span>"],["Dessert","Lime bars"]],note:"Ryan and Gabriella's vegetarian meal. Jack arrives today, and it is Shawn and Abby's last dinner before they leave on the 22nd. A triple batch makes 12 servings, enough for everyone with a little extra."},
- {d:22,w:"Tue",k:"easy",short:"Leftovers",title:"Night off",ppl:"8 people",meals:[["Dinner","Leftovers or order in"]]},
+ {d:22,w:"Tue",k:"easy",rec:["sausage-gravy"],short:"Biscuits",title:"Biscuits and gravy, night off",ppl:"8 people",meals:[["Breakfast","Biscuits and sausage gravy, made by Mary"],["Dinner","Leftovers or order in"]]},
  {d:23,w:"Wed",k:"home",rec:["chicken-pot-pie"],short:"Pot pie",title:"Pot pie night",ppl:"7 people",meals:[["Dinner","Chicken pot pie, 2 pies"]],note:"Ryan and Gabriella leave and Bob arrives."},
  {d:24,w:"Thu",k:"big",rec:["harissa-miso-spaghetti","chicken-ruby"],short:"Eve",title:"Christmas Eve",ppl:"8 people",meals:[["Dinner","Harissa and miso spaghetti (8 servings)"],["Activity","Cookie decorating. <a href='#cookies'>See last time's cookies</a>"]],prep:"Marinate the chicken thighs for Chicken Ruby tonight. They need 6–24 hours in the fridge. Move the frozen makhani sauce to the fridge this morning so it thaws.",note:"Jessie arrives. Easy and tasty is the brief."},
  {d:25,w:"Fri",k:"big",rec:["chicken-ruby","makhani-sauce","yule-log"],short:"Christmas",title:"Christmas Day",ppl:"8 people",meals:[["Breakfast","Quiches from Costco <span class='tag buy'>shop</span>"],["Lunch","Open, nothing planned yet"],["Dinner","Chicken Ruby, doubled, with makhani sauce"],["Sides","Flatbreads, rice and a salad"],["Dessert","Yule log (Ally's recipe)"]],prep:"Grill the marinated chicken, then simmer it in the reheated sauce with the cream. Garnish with ginger, coriander and pomegranate."},
- {d:26,w:"Sat",k:"easy",rec:["sausage-gravy"],short:"Easy day",title:"Boxing Day, easy day",ppl:"8, then 6",meals:[["Breakfast","Biscuits and sausage gravy"],["Dinner","Leftovers or pizza"]],note:"Mark and Mary leave today, so 8 at breakfast and 6 at dinner."},
+ {d:26,w:"Sat",k:"easy",short:"Easy day",title:"Boxing Day, easy day",ppl:"8, then 6",meals:[["Dinner","Leftovers or pizza"]],note:"Mark and Mary leave today, so 8 in the morning and 6 at dinner."},
  {d:27,w:"Sun",k:"home",rec:["italian-wedding-soup"],short:"Soup",title:"Wedding soup",ppl:"6 people",meals:[["Dinner","Italian wedding soup (6–8 servings)"]],note:"Last full day. Bob, Jessie, Jack and Ally leave on the 28th."}
 ];
 const beads=document.getElementById("beads");
@@ -301,7 +301,7 @@ const groups=[
   ["Naan or flatbreads","for 8","Christmas Day"]],"costco"],
  ["Costco: meat","",[
   ["Boneless skinless chicken thighs","1 pack (about 6 lb)","Chicken Ruby, doubled, needs 3 lb (1.4 kg). Freeze or use the extra"],
-  ["Breakfast sausage (Jimmy Dean 2-pack)","2 lb","sausage gravy, 26th"]],"costco"],
+  ["Breakfast sausage (Jimmy Dean 2-pack)","2 lb","sausage gravy, 22nd"]],"costco"],
  ["Costco: dairy and eggs","",[
   ["Butter","1 multi-pack","lentil soup, makhani, gravy, pot pie, lime bars"],
   ["Eggs","2+ dozen","spaghetti (6), meatballs, egg wash, lime bars"],
@@ -380,7 +380,7 @@ const groups=[
   ["Dried fenugreek leaves (kasuri methi)","2 tsp","makhani sauce"]]],
  ["Buy ready-made","",[
   ["Crusty loaf","1 to 2","Solstice soup"],
-  ["Biscuits","for the group","biscuits and gravy, 26th"],
+  ["Biscuits","for the group","biscuits and gravy, 22nd"],
   ["Icing, food colouring and sprinkles","plenty","cookie making on the 20th and decorating on the 24th. The dough uses the butter, flour, sugar and eggs you keep stocked"],
   ["Yule log ingredients","list from Ally","Christmas Day dessert"]]],
  ["Keep stocked all week","Check before you go. Butter and eggs are on the Costco list.",[
